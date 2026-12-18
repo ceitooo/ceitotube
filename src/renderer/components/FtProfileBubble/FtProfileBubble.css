@@ -1,0 +1,53 @@
+.bubblePadding {
+  inline-size: 100px;
+  block-size: 115px;
+  padding-block: 10px 30px;
+  padding-inline: 10px;
+  cursor: pointer;
+  border-radius: var(--shape-corner-small);
+  transition: background-color var(--motion-fast-effects), border-radius var(--motion-fast-spatial);
+}
+
+.bubblePadding:hover {
+  background-color: color-mix(in srgb, var(--side-nav-hover-color) 30%, transparent);
+}
+
+.bubblePadding:active {
+  border-radius: var(--shape-corner-extra-small);
+}
+
+.bubble {
+  inline-size: 70px;
+  block-size: 70px;
+  margin-block: 20px 5px;
+  margin-inline: auto;
+  border-radius: 50%;
+  font-size: 35px;
+}
+
+.separateProfileIcon {
+  flex-shrink: 0;
+  margin-inline-start: 4px;
+  color: var(--tertiary-text-color);
+  font-size: 0.85em;
+}
+
+.profileName {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-text-color);
+  font-size: 14px;
+  line-height: 1.5em;
+  text-align: center;
+}
+
+.profileNameText {
+  display: -webkit-box;
+  min-inline-size: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}

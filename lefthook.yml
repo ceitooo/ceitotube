@@ -1,0 +1,69 @@
+# Refer for explanation to following link:
+# https://github.com/evilmartians/lefthook/blob/master/docs/full_guide.md
+pre-commit:
+  parallel: true
+  commands:
+    eslint:
+      # Only runs when any file with filename
+      # matching the glob is being committed
+      glob: "*.{js,mjs,vue}"
+      run: pnpm exec eslint --no-color --no-warn-ignored --max-warnings 0 {staged_files}
+      skip:
+        - rebase
+    # The same JSON and YAML files as lint-json and lint-yml
+    eslint-data:
+      glob:
+        - "static/*.json"
+        - "browser-extension/*.json"
+        - "*.{yml,yaml}"
+      run: pnpm exec eslint --no-color --no-warn-ignored --max-warnings 0 {staged_files}
+      skip:
+        - rebase
+    typecheck:
+      glob: "*.js"
+      run: pnpm run typecheck
+      skip:
+        - rebase
+    stylelint:
+      glob: "*.{css,scss,vue}"
+      run: pnpm exec stylelint --no-color --allow-empty-input {staged_files}
+      skip:
+        - rebase
+    release-notes:
+      glob: "release-notes/*.md"
+      run: pnpm run lint-release-notes
+      skip:
+        - rebase
+
+# EXAMPLE USAGE
+#
+# pre-push:
+#   commands:
+#     packages-audit:
+#       tags: frontend security
+#       run: pnpm audit
+#     gems-audit:
+#       tags: backend security
+#       run: bundle audit
+#
+# pre-commit:
+#   parallel: true
+#   commands:
+#     eslint:
+#       glob: "*.{js,ts}"
+#       run: pnpm eslint {staged_files}
+#     rubocop:
+#       tags: backend style
+#       glob: "*.rb"
+#       exclude: "application.rb|routes.rb"
+#       run: bundle exec rubocop --force-exclusion {all_files}
+#     govet:
+#       tags: backend style
+#       files: git ls-files -m
+#       glob: "*.go"
+#       run: go vet {files}
+#   scripts:
+#     "hello.js":
+#       runner: node
+#     "any.go":
+#       runner: go run

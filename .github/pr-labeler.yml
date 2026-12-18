@@ -1,0 +1,11 @@
+'PR: waiting for review':
+- changed-files:
+  - any-glob-to-any-file: '**'
+
+translations:
+- head-branch: ['^l10n_development$']
+
+'PR: dependencies':
+- any:
+  - changed-files:
+    - any-glob-to-any-file: ['pnpm-lock.yaml', 'package.json']

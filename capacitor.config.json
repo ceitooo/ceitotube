@@ -1,0 +1,21 @@
+{
+  "appId": "org.ceitotube.app",
+  "appName": "CeitoTube",
+  "webDir": "dist/capacitor",
+  "loggingBehavior": "none",
+  "plugins": {
+    "App": {
+      "disableBackButtonHandler": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_ceitotube",
+      "iconColor": "#FF3B30"
+    },
+    "SystemBars": {
+      "insetsHandling": "css"
+    }
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,20 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Fluxer Community
+    url: https://fluxer.ceitotube.org
+    about: Not sure if this belongs here? Ask on our Fluxer server first
+  - name: Matrix Space
+    url: https://matrix.ceitotube.org
+    about: Chat with the community on Matrix (#ceitotube:matrix.org)
+  - name: Discussions
+    url: https://github.com/CeitoTube/CeitoTube/discussions/categories/general
+    about: View discussions or start one yourself
+  - name: Questions
+    url: https://github.com/CeitoTube/CeitoTube/discussions/categories/q-a
+    about: Ask and answer questions
+  - name: Translate CeitoTube
+    url: https://translate.ceitotube.org
+    about: Help translate CeitoTube on Crowdin
+  - name: CeitoTube Documentation
+    url: https://ceitotube.org/docs/
+    about: View the Documentation to find all relevant information about CeitoTube

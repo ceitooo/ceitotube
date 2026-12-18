@@ -1,0 +1,281 @@
+.playListThumbnail {
+  inline-size: 100%;
+}
+
+.playlistThumbnail {
+  border-radius: var(--shape-corner-small);
+  overflow: hidden;
+}
+
+.playlistThumbnail img,
+.playlistThumbnail .retryImagePlaceholder {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--shape-corner-small);
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+
+  @media only screen and (width <= 800px) {
+    display: none;
+  }
+}
+
+.blur {
+  filter: blur(20px) var(--content-filter,);
+}
+
+.playlistStats {
+  font-size: 15px;
+}
+
+.playlistStats p {
+  color: var(--secondary-text-color);
+  margin: 0;
+}
+
+.playlistTitle {
+  margin-block-end: 0.1em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+
+  /* Prevents overflow for long values */
+  overflow-wrap: anywhere;
+
+  @media only screen and (width <= 850px) {
+    // margin-inline-in routerView = 8px x2 = 16px
+    // For unknown reason class `routerView` is in 2 containers
+    // padding for `playlistInfo` is 10px x2 = 20px
+    // Also scrollbar got unknown width so using 95vw instead of 100vw
+    max-inline-size: calc(95vi - 32px - 20px);
+    text-overflow: ellipsis;
+  }
+}
+
+.playlistDescription {
+  max-block-size: 20vb;
+  overflow-y: auto;
+  white-space: break-spaces;
+  margin-inline: auto;
+  overflow-wrap: break-word;
+
+  @media only screen and (width <= 500px) {
+    max-block-size: 10vb;
+  }
+}
+
+// The fields share a row with the pickers while they fit
+.editForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px 32px;
+  padding-block-start: var(--playlist-label-outset, 7px);
+}
+
+// The pickers wrap together so they stay side by side below the fields
+.editPickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px 32px;
+  max-inline-size: 100%;
+}
+
+.editFields {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
+
+  .inputElement {
+    --input-bottom-spacing: 0;
+
+    inline-size: 100%;
+  }
+}
+
+.editError {
+  color: var(--secondary-text-color);
+  margin: 0;
+}
+
+.editToggles {
+  --settings-control-margin: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+
+  .switch-ctn {
+    margin-inline: 0;
+  }
+
+  // The threshold options belong to their switch, so they take a row of their own
+  .removeWatchedOptions:has(.removalThresholdOptions) {
+    flex-basis: 100%;
+  }
+
+  .removalThresholdOptions {
+    padding-inline-start: 24px;
+  }
+
+  .removalThreshold {
+    margin-inline: 0;
+    max-inline-size: 100%;
+  }
+}
+
+.playlistChannel {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  gap: 8px;
+  block-size: 40px;
+  text-decoration: none;
+}
+
+.channelThumbnail {
+  border-radius: 50%;
+  float: inline-start;
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+.channelName {
+  font-size: 15px;
+  margin: 0;
+  word-break: break-all;
+}
+
+// FtButtonGroup root; the extra class outranks its centered default.
+.playlistInfo .playlistOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-block: 0;
+
+  .actionButton {
+    margin: 0;
+  }
+}
+
+.searchInputsRow {
+  margin-block-start: 8px;
+}
+
+.base {
+  // The actions share the channel's line while they fit, otherwise they wrap
+  // below it and center across the full width like playlists without a channel
+  .channelShareWrapper {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .playlistOptionsWrapper {
+    flex: auto;
+  }
+
+  .inputElement {
+    margin-inline: auto;
+  }
+
+  .playlistInfoSeparator {
+    margin-block: 16px;
+  }
+
+  .playlistOptions {
+    justify-content: center;
+  }
+
+  .searchInputsRow {
+    --input-bottom-spacing: 6px;
+
+    margin-block-start: calc(16px + var(--playlist-label-outset));
+  }
+}
+
+.top-bar {
+  .playlistThumbnail,
+  .playlistInfoSeparator {
+    display: none;
+  }
+
+  .playlistStats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .playlistTitle {
+    margin-block-start: 0.2em;
+  }
+
+  .channelName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .playlistTitle,
+  .playlistDescription {
+    overflow-x: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    max-inline-size: 750px;
+    inline-size: 100%;
+    margin-block: 8px;
+  }
+
+  .playlistDescription {
+    max-block-size: 10vb;
+  }
+
+  .playlistOptionsWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 2;
+
+    &:only-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .channelShareWrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    margin-block-start: 16px;
+  }
+
+  .channelShareWrapper,
+  .searchInputsRow,
+  .playlistStats {
+    column-gap: 0;
+    inline-size: 100%;
+  }
+
+  .inputElement {
+    inline-size: 100%;
+  }
+
+  .searchInputsRow {
+    --input-bottom-spacing: 6px;
+
+    margin-block-start: calc(16px + var(--playlist-label-outset));
+  }
+}
+
+@media only screen and (width <= 1250px) {
+  :deep(.sharePlaylistIcon .iconDropdown) {
+    inset-inline: auto;
+  }
+}

@@ -1,0 +1,163 @@
+/* Positions the sync button over the scroll viewport rather than inside it. */
+.chaptersList {
+  display: flex;
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.chaptersWrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.chaptersContent {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+}
+
+.chapter {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  column-gap: 4px;
+  min-block-size: 74px;
+  padding-inline-end: 8px;
+  border-block-end: 1px solid rgb(255 255 255 / 6%);
+  background-color: rgb(20 20 20 / 38%);
+  transition: background-color var(--motion-default-effects);
+}
+
+.chapter.current {
+  background-color: rgb(255 255 255 / 14%);
+}
+
+.chapter:hover,
+.chapter:focus-within {
+  background-color: rgb(255 255 255 / 10%);
+}
+
+.chapter.current:hover,
+.chapter.current:focus-within {
+  background-color: rgb(255 255 255 / 18%);
+}
+
+.chapterSeek {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 14px;
+  min-inline-size: 0;
+  padding-block: 8px;
+  padding-inline: 14px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+}
+
+.chaptersWrapper.compact .chapterSeek {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chapterThumbnail {
+  display: block;
+  align-self: center;
+  inline-size: 100px;
+  border-radius: var(--shape-corner-small);
+  background-color: rgb(255 255 255 / 8%);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.chapterInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.chapterTitle {
+  overflow: hidden;
+  max-inline-size: 100%;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.chapter.current .chapterTitle {
+  font-weight: 700;
+}
+
+.chapterTimestamp {
+  padding-block: 4px;
+  padding-inline: 6px;
+  border-radius: var(--shape-corner-extra-small);
+  background-color: rgb(36 76 119 / 88%);
+  color: #55b6ff;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.chapterAction {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  align-self: center;
+  block-size: 40px;
+  border: 0;
+  border-radius: var(--shape-corner-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 20px;
+  opacity: 0.9;
+  transition: background-color var(--motion-fast-effects);
+}
+
+/* Material 3 state layer: the icon color at low opacity. */
+.chapterAction:hover,
+.chapterAction:focus-visible {
+  background-color: color-mix(in srgb, currentcolor 10%, transparent);
+  opacity: 1;
+}
+
+.chapterAction:active {
+  background-color: color-mix(in srgb, currentcolor 16%, transparent);
+}
+
+/* A selected toggle keeps a tonal fill, like a Material 3 toggle icon button. */
+.loopChapter.active {
+  background-color: color-mix(in srgb, currentcolor 16%, transparent);
+  color: #55b6ff;
+  opacity: 1;
+}
+
+.loopChapter.active:hover,
+.loopChapter.active:focus-visible {
+  background-color: color-mix(in srgb, currentcolor 24%, transparent);
+}
+
+@media only screen and (width <= 680px) {
+  .chapterSeek {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
+    padding-inline-start: 10px;
+  }
+
+  .chapterThumbnail {
+    inline-size: 82px;
+  }
+}

@@ -1,0 +1,167 @@
+import shaka from 'shaka-player'
+
+import i18n from '../../../i18n/index'
+import { deduplicateAudioTracks } from '../../../helpers/player/utils'
+import { PlayerIcons } from '../../../../constants'
+
+export class AudioTrackSelection extends shaka.ui.SettingsMenu {
+  /**
+   * @param {!HTMLElement} parent
+   * @param {!shaka.ui.Controls} controls
+   */
+  constructor(parent, controls) {
+    super(parent, controls, PlayerIcons.RECORD_VOICE_OVER_FILLED)
+
+    this.button.classList.add('audio-track-button', 'shaka-tooltip-status')
+    this.menu.classList.add('audio-tracks')
+
+    /** @type {SVGElement} */
+    const checkmarkIcon = new shaka.ui.Icon(null, PlayerIcons.DONE_FILLED).getSvgElement()
+    checkmarkIcon.classList.add('shaka-chosen-item')
+    checkmarkIcon.ariaHidden = 'true'
+
+    /** @private */
+    this._checkmarkIcon = checkmarkIcon
+
+    /** @private */
+    this.audioTrackCount_ = 0
+
+    /**
+     * The tracks the menu shows, so events that leave them unchanged keep it.
+     * @private
+     */
+    this.renderedTracks_ = null
+
+    this.eventManager.listen(this.player, 'loading', () => {
+      this.updateAudioTracks_()
+    })
+
+    this.eventManager.listen(this.player, 'trackschanged', () => {
+      this.updateAudioTracks_()
+    })
+
+    this.eventManager.listen(this.player, 'variantchanged', () => {
+      this.updateAudioTracks_()
+    })
+
+    this.eventManager.listen(this.player, 'adaptation', () => {
+      this.updateAudioTracks_()
+    })
+
+    this.updateLocalizedStrings()
+
+    this.updateAudioTracks_()
+  }
+
+  /** @override */
+  checkAvailability() {
+    this.updateVisibility_()
+  }
+
+  /**
+   * @private
+   */
+  updateAudioTracks_() {
+    const tracks = [...deduplicateAudioTracks(this.player.getAudioTracks()).values()]
+
+    // Adaptation and variant changes fire throughout playback. Rebuilding an
+    // unchanged list would cancel a scrollbar drag and reset the menu.
+    const renderedTracks = JSON.stringify(tracks)
+    if (renderedTracks === this.renderedTracks_) return
+    this.renderedTracks_ = renderedTracks
+
+    const menu = this.menu
+
+    const backButton = menu.querySelector('.shaka-back-to-overflow-button')
+
+    while (menu.firstChild) {
+      menu.removeChild(menu.firstChild)
+    }
+
+    menu.appendChild(backButton)
+
+    let count = 0
+    let languageDisplayNames
+
+    for (const track of tracks) {
+      const button = document.createElement('button')
+      button.role = 'menuitemradio'
+      button.addEventListener('click', () => {
+        this.onAudioTrackSelected_(track)
+      })
+
+      const span = document.createElement('span')
+      button.appendChild(span)
+
+      if (track.label) {
+        span.textContent = track.label
+      } else {
+        languageDisplayNames ??= new Intl.DisplayNames('en', { type: 'language', languageDisplay: 'standard' })
+        span.textContent = languageDisplayNames.of(track.language)
+      }
+
+      if (track.active) {
+        button.appendChild(this._checkmarkIcon)
+
+        span.classList.add('shaka-chosen-item')
+        button.ariaChecked = 'true'
+        this.currentSelection.textContent = span.textContent
+      } else {
+        button.ariaChecked = 'false'
+      }
+
+      menu.appendChild(button)
+      count++
+    }
+
+    menu.querySelector('shaka-chosen-item')?.parentElement.focus()
+
+    this.button.setAttribute('shaka-status', this.currentSelection.textContent)
+    this.audioTrackCount_ = count
+    this.updateVisibility_()
+  }
+
+  /** @private */
+  updateVisibility_() {
+    this.button.classList.toggle('shaka-hidden', this.audioTrackCount_ <= 1 || this.isSubMenuOpened)
+  }
+
+  /**
+   * @param {shaka.extern.AudioTrack} track
+   * @private
+   */
+  onAudioTrackSelected_(track) {
+    track.codecs = null
+
+    this.player.selectAudioTrack(track)
+
+    const config = {
+      preferSpatialAudio: track.spatialAudio
+    }
+
+    if (track.language !== 'und') {
+      config.preferredAudioLanguage = track.language
+    }
+
+    if (track.label) {
+      config.preferredAudioLabel = track.label
+    }
+
+    if (track.channelsCount) {
+      config.preferredAudioChannelCount = track.channelsCount
+    }
+
+    this.player.configure(config)
+  }
+
+  /** @override */
+  updateLocalizedStrings() {
+    this.backButton.ariaLabel = this.localization.resolve('BACK')
+
+    const audioTracksText = i18n.global.t('Video.Player.Audio Tracks')
+
+    this.button.ariaLabel = audioTracksText
+    this.nameSpan.textContent = audioTracksText
+    this.backSpan.textContent = audioTracksText
+  }
+}

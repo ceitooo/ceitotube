@@ -1,0 +1,368 @@
+.sideNav {
+  display: block;
+  block-size: calc(100dvb - var(--top-nav-sticky-offset, 60px) - var(--connection-status-space, 0px));
+  inline-size: var(--desktop-nav-rail-width);
+  overflow-x: hidden;
+  position: sticky;
+  inset-inline-start: 0;
+  inset-block-start: var(--top-nav-sticky-offset, 60px);
+  z-index: 3;
+  box-shadow: 1px -1px 1px -1px var(--primary-shadow-color);
+  background-color: var(--side-nav-color);
+  /* stylelint-disable-next-line plugin/no-low-performance-animation-properties -- the page reflows beside the navigation as it expands */
+  transition: inline-size var(--motion-default-effects);
+  user-select: none;
+}
+
+.inner {
+  block-size: 100%;
+  inline-size: var(--desktop-nav-rail-width);
+  overflow: hidden auto;
+  position: relative;
+}
+
+.topNavOption {
+  margin-block-start: 10px;
+}
+
+.navOption,
+.navChannel {
+  position: relative;
+  padding: 5px;
+  min-block-size: 35px;
+}
+
+.moreOption {
+  display: none;
+}
+
+.navOption {
+  display: block;
+  color: inherit;
+  text-decoration: inherit;
+  padding-block: 5px;
+  padding-inline: 0;
+  -webkit-user-drag: none;
+}
+
+.navOptionButton {
+  inline-size: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.channelLink {
+  display: block;
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.navOption:focus-visible,
+.navChannel:focus-visible {
+  z-index: 2;
+}
+
+.navOption:hover,
+.navChannel:hover {
+  background-color: var(--side-nav-hover-color);
+  color: var(--side-nav-hover-text-color);
+}
+
+.navOption:active,
+.navChannel:active {
+  background-color: var(--side-nav-active-color);
+  color: var(--side-nav-active-text-color);
+}
+
+.navIcon {
+  block-size: 1em;
+  inline-size: 1em;
+  display: block;
+  margin-inline: auto;
+}
+
+.navIcon[data-icon='user-check'][data-icon-pack='material'] {
+  transform: translateX(0.15em);
+}
+
+.navLabel {
+  text-align: center;
+  inset-inline-start: 0;
+  font-size: 11px;
+  margin-block-end: 0;
+}
+
+.navOption .navLabel {
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+
+.navChannel .navLabel {
+  overflow: hidden;
+  /* stylelint-disable-next-line liberty/use-logical-spec */
+  margin-left: 40px;
+  overflow-wrap: break-word;
+  font-size: 12px;
+}
+
+/* stylelint-disable liberty/use-logical-spec */
+:global(body[dir='rtl'] .navChannel .navLabel) {
+  margin-left: initial;
+  margin-right: 40px;
+}
+/* stylelint-enable liberty/use-logical-spec */
+
+.thumbnailContainer {
+  inline-size: 35px;
+  display: block;
+  margin: 0;
+  position: static;
+  text-align: center;
+  transform: none;
+  float: none;
+  margin-inline: auto;
+  inset-block-start: 0;
+  margin-block: 0.3em;
+}
+
+.channelThumbnail {
+  block-size: 35px;
+  inline-size: 35px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.channelThumbnail :deep(.ft-icon__glyph) {
+  block-size: 100%;
+  inline-size: 100%;
+  scale: 1;
+}
+
+.subscriptionLoadSentinel {
+  block-size: 1px;
+}
+
+.noThumbnail {
+  /* font-size is used for font-icon */
+  font-size: 35px;
+}
+
+.sideNav hr {
+  inline-size: 90%;
+  block-size: 1px;
+  border: 0;
+  background-color: var(--primary-color);
+}
+
+.refreshIcon {
+  display: none;
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-end: 20px;
+}
+
+@media only screen and (width > 680px) {
+  .hiddenLabels {
+    inline-size: 50px;
+  }
+
+  .hiddenLabels .navLabel {
+    display: none;
+  }
+}
+
+.navIconExpand {
+  block-size: 1.3em;
+}
+
+.disabledIcon {
+  pointer-events: none;
+}
+
+/* Dragged pins lift their indicator instead of a card, see helpers/gridReorder.css. */
+.reorderActive > .navChannel.reorderDragged {
+  background: none;
+  box-shadow: none;
+}
+
+.reorderActive > .navChannel.reorderDragged::before {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+}
+
+/* Pinned to the top, as the navigation scrolls anything below its full-height content. */
+.pinReorderStatus {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  margin: 0;
+  overflow: hidden;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  white-space: nowrap;
+}
+
+.sideNav.highlightTransitionsDisabled :is(.navOption, .navChannel):not(:hover, :focus-visible, :active)::before {
+  transition: none;
+}
+
+.sideNav.layoutTransitionsDisabled {
+  transition: none;
+}
+
+@media only screen and (width <= 680px) {
+  .inner {
+    display: contents; /* sunglasses emoji */
+  }
+
+  hr,
+  .mobileHidden,
+  .refreshIcon {
+    display: none;
+  }
+
+  .sideNav {
+    --hide-on-scroll: 1;
+
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding-inline: 4px;
+    background-color: var(--side-nav-color);
+    box-shadow: none;
+    box-sizing: border-box;
+    inset-inline-start: 0;
+    position: fixed;
+
+    /* Above sticky page headers (z-index: 3), which reach the bar in short windows. */
+    z-index: 4;
+    display: flex;
+    margin-block-start: 0;
+    block-size: var(--mobile-nav-height);
+    inline-size: 100%;
+    inset-block: auto 0;
+    padding-block-end: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0));
+    overflow-y: hidden;
+    transform: none;
+    transition: var(--mobile-nav-reveal-transition);
+  }
+
+  .sideNav.scrollHidden:not(:has(:focus-visible)) {
+    transform: translateY(100%);
+    transition: var(--mobile-nav-hide-transition);
+    pointer-events: none;
+  }
+
+  /* Leave at once instead of sliding across the page above the opening keyboard. */
+  .sideNav.scrollHidden.keyboardHidden {
+    transition: none;
+  }
+
+  /* The bar keeps the box of the full-width bar, so everything placed above
+     it stays where it is, and its inner list becomes a pill floating above
+     the page, which shows around it. */
+  .sideNav.floating {
+    justify-content: center;
+    padding-inline: max(12px, var(--safe-area-inset-inline-start, 0px)) max(12px, var(--safe-area-inset-inline-end, 0px));
+    padding-block-end: calc(var(--mobile-nav-float-gap) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    overflow: visible;
+    background-color: transparent;
+    pointer-events: none;
+  }
+
+  /* Also move the pill's shadow out of view. */
+  .sideNav.floating.scrollHidden:not(:has(:focus-visible)) {
+    transform: translateY(calc(100% + 24px));
+  }
+
+  .sideNav.floating > .inner {
+    display: flex;
+    gap: 4px;
+    box-sizing: border-box;
+    inline-size: auto;
+    max-inline-size: 100%;
+    block-size: var(--mobile-nav-content-height);
+    padding-inline: 8px;
+    overflow: hidden;
+    border-radius: calc(var(--mobile-nav-content-height) / 2 * var(--ui-roundness));
+    background-color: var(--side-nav-color);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 24%), 0 1px 3px rgb(0 0 0 / 16%);
+    pointer-events: auto;
+  }
+
+  /* The video bar above is as wide as the pill, but needs room for its
+     buttons (FLOATING_MINI_BAR_MIN_WIDTH in useScrollMiniPlayer), so a pill
+     with few destinations widens to it. */
+  :global(:root.appMiniBar .sideNav.floating > .inner) {
+    justify-content: space-evenly;
+    min-inline-size: min(100%, 320px);
+  }
+
+  .topNavOption {
+    margin-block-start: 0;
+    padding-inline: 10px;
+  }
+
+  .navLabel {
+    margin-inline: 0;
+    inline-size: 100%;
+    text-align: center;
+    inset-inline-start: 0;
+    font-size: 11px;
+  }
+
+  .moreOption {
+    display: block;
+  }
+
+  .navOption {
+    inline-size: 70px;
+    block-size: 40px;
+    padding: 0;
+    padding-block: 10px;
+  }
+
+  .compactLabels .navOption:not(.mobileHidden) {
+    align-items: center;
+    block-size: var(--mobile-nav-content-height);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    padding-block: 0;
+  }
+
+  .compactLabels .thumbnailContainer {
+    margin-block: 0;
+  }
+
+  .compactLabels .navLabel {
+    display: none;
+  }
+}
+
+@media only screen and (width <= 400px) {
+  /* Hide settings so that they appear in the more dropdown on smaller screens */
+  .smallMobileOnlyHidden {
+    display: none;
+  }
+}
+
+@media only screen and (width > 400px) {
+  .smallMobileOnlyHidden {
+    display: block;
+  }
+}
+
+.channelThumbnail.playlistThumbnail {
+  border-radius: var(--shape-corner-small);
+  object-fit: cover;
+}
+
+.channelThumbnail.playlistThumbnail.blur {
+  clip-path: inset(0 round var(--shape-corner-small));
+  filter: blur(5px) var(--content-filter,);
+}

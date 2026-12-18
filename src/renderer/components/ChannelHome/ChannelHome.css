@@ -1,0 +1,64 @@
+.shelfContainer {
+  margin-block-start: 0.5em;
+  margin-inline: auto;
+  max-inline-size: 85dvi;
+}
+
+.shelfTitle {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+
+  /* Prevents overflow for long values */
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.shelfTitle::marker {
+  font-size: 20px;
+  color: var(--accent-color);
+}
+
+.shelfUnderline {
+  border-color: var(--primary-color);
+}
+
+.playAllSpan {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: normal;
+  margin-inline-start: 10px;
+}
+
+.playAllLink {
+  font-style: italic;
+  padding-block: 5px;
+  padding-inline: 7px;
+  border-radius: var(--shape-corner-medium);
+  text-decoration: none;
+  transition: background-color var(--motion-fast-effects);
+}
+
+/* The radius only transitions under the pointer, so UI Roundness changes stay
+   instant. */
+.playAllLink:is(:hover, :active) {
+  transition: background-color var(--motion-fast-effects), border-radius var(--motion-fast-spatial);
+}
+
+.playAllLink:hover {
+  background-color: var(--bg-color);
+}
+
+.playAllLink:active {
+  border-radius: var(--shape-corner-small);
+}
+
+.shelfSubtitle {
+  font-style: italic;
+  color: var(--tertiary-text-color);
+
+  /* Prevents overflow for long values */
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}

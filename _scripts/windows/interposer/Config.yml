@@ -1,0 +1,44 @@
+Logging:
+  Files: false
+  Registry: false
+  Downloads: false
+  Plugins: false
+  Identity: false
+  RichPresence: false
+  DnsRedirects: false
+  Network: false
+  DirectInput: false
+  Level: Info
+
+FileRedirects:
+  - Pattern: '^.+\\AppData\\Roaming\\CeitoTube(?:\\(.*))?$'
+    Replacement: '%PORTABLE_EXECUTABLE_DIR%\CeitoTube-data\$1'
+  - Pattern: '^.+\\AppData\\Local\\CeitoTube(?:\\(.*))?$'
+    Replacement: '%PORTABLE_EXECUTABLE_DIR%\CeitoTube-data\$1'
+  - Pattern: '^.+\\Microsoft\\Windows\\Start Menu\\Programs\\CeitoTube\.lnk$'
+    Replacement: '%PORTABLE_EXECUTABLE_DIR%\CeitoTube-data\CeitoTube.lnk'
+
+DnsRedirects: []
+
+DirectInput:
+  FixLegacyDeviceEnumeration: false
+  DeviceFilter:
+    Enabled: false
+    Classes: []
+    Names: []
+
+NetworkAdapters:
+  Enabled: false
+  Subnets: []
+  Names: []
+  MACs: []
+
+FastDL:
+  Enabled: false
+  Paths: []
+
+RichPresence:
+  Discord:
+    Enabled: false
+
+Plugins: {}

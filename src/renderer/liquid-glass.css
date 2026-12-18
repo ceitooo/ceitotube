@@ -1,0 +1,68 @@
+/* Liquid glass: translucent, blurred surfaces with a soft specular edge.
+   Toggled by the "liquidGlass" setting (class on <html>). */
+:root.liquidGlass {
+  --lg-blur: 22px;
+  --lg-tint: 58%;
+  --lg-border: color-mix(in srgb, var(--primary-text-color) 16%, transparent);
+  --lg-shine: rgb(255 255 255 / 38%);
+}
+
+/* Soft colour fields behind the glass so the blur has something to refract. */
+:root.liquidGlass body {
+  background-image:
+    radial-gradient(60rem 40rem at 8% -8%, rgb(122 162 255 / 20%), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgb(160 120 255 / 14%), transparent 60%),
+    radial-gradient(46rem 34rem at 60% 110%, rgb(80 200 255 / 12%), transparent 60%);
+  background-attachment: var(--fixed-background-host-attachment, fixed);
+}
+
+:root.liquidGlass :is(.topNav, .sideNav) {
+  background-color: color-mix(in srgb, var(--bg-color) var(--lg-tint), transparent) !important;
+  backdrop-filter: blur(var(--lg-blur)) saturate(180%);
+}
+
+:root.liquidGlass .topNav {
+  border-block-end: 1px solid var(--lg-border);
+  box-shadow: inset 0 -1px 0 var(--lg-shine), 0 8px 30px rgb(0 0 0 / 14%);
+}
+
+:root.liquidGlass .sideNav {
+  border-inline-end: 1px solid var(--lg-border);
+  box-shadow: inset -1px 0 0 var(--lg-shine);
+}
+
+:root.liquidGlass .ft-card {
+  background-color: color-mix(in srgb, var(--card-bg-color) 62%, transparent);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-shine), 0 10px 30px rgb(0 0 0 / 14%);
+  backdrop-filter: blur(16px) saturate(170%);
+}
+
+:root.liquidGlass :is(dialog, [role='dialog'], [role='menu'], [role='listbox']) {
+  background-color: color-mix(in srgb, var(--card-bg-color) 70%, transparent);
+  border: 1px solid var(--lg-border);
+  box-shadow: inset 0 1px 0 var(--lg-shine), 0 16px 48px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(28px) saturate(190%);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root.liquidGlass :is(.topNav, .sideNav) {
+    background-color: var(--bg-color) !important;
+  }
+
+  :root.liquidGlass .ft-card {
+    background-color: var(--card-bg-color);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root.liquidGlass :is(.topNav, .sideNav) {
+    background-color: var(--bg-color) !important;
+    backdrop-filter: none;
+  }
+
+  :root.liquidGlass .ft-card {
+    background-color: var(--card-bg-color);
+    backdrop-filter: none;
+  }
+}

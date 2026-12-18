@@ -1,0 +1,101 @@
+import shaka from 'shaka-player'
+
+import i18n from '../../../i18n/index'
+import { PlayerIcons } from '../../../../constants'
+import { appendMenuSwitch } from './menuSwitch'
+
+export class AutoplayToggle extends shaka.ui.Element {
+  /**
+   * @param {boolean} autoplayEnabled
+   * @param {EventTarget} events
+   * @param {HTMLElement} parent
+   * @param {shaka.ui.Controls} controls
+   */
+  constructor(autoplayEnabled, events, parent, controls) {
+    super(parent, controls)
+
+    /** @private */
+    this.button_ = document.createElement('button')
+    this.button_.classList.add('autoplay-toggle', 'shaka-tooltip')
+    this.button_.type = 'button'
+
+    /** @private */
+    this.switch_ = document.createElement('span')
+    this.switch_.classList.add('ft-autoplay-switch')
+    this.switch_.ariaHidden = 'true'
+    this.button_.appendChild(this.switch_)
+
+    /** @private */
+    this.icon_ = new shaka.ui.Icon(this.switch_, PlayerIcons.PAUSE_CIRCLE_FILLED)
+    this.icon_.getSvgElement().classList.add('ft-autoplay-switch-thumb')
+
+    const label = document.createElement('label')
+    label.classList.add(
+      'shaka-overflow-button-label',
+      'shaka-overflow-menu-only',
+      'shaka-simple-overflow-button-label-inline'
+    )
+
+    /** @private */
+    this.nameSpan_ = document.createElement('span')
+    label.appendChild(this.nameSpan_)
+
+    /** @private */
+    this.currentState_ = document.createElement('span')
+    this.currentState_.classList.add('shaka-current-selection-span')
+    label.appendChild(this.currentState_)
+
+    this.button_.appendChild(label)
+
+    /** @private */
+    this.menuSwitch_ = appendMenuSwitch(this.button_)
+
+    this.parent.appendChild(this.button_)
+
+    /** @private */
+    this.autoplayEnabled_ = autoplayEnabled
+
+    // listeners
+
+    this.eventManager.listen(this.button_, 'click', () => {
+      events.dispatchEvent(new CustomEvent('toggleAutoplay', {
+        detail: !this.autoplayEnabled_
+      }))
+    })
+
+    const handleAutoplayValueChange = (/** @type {CustomEvent} */ event) => {
+      this.autoplayEnabled_ = event.detail
+      this.updateLocalizedStrings()
+    }
+
+    this.eventManager.listen(events, 'setAutoplay', handleAutoplayValueChange)
+
+    this.updateLocalizedStrings()
+  }
+
+  release() {
+    this.menuSwitch_.release()
+    super.release()
+  }
+
+  /** @override */
+  updateLocalizedStrings() {
+    this.nameSpan_.textContent = i18n.global.t('Video.Autoplay')
+
+    this.icon_.use(this.autoplayEnabled_ ? PlayerIcons.PLAY_CIRCLE_FILLED : PlayerIcons.PAUSE_CIRCLE_FILLED)
+
+    this.currentState_.textContent = this.localization.resolve(this.autoplayEnabled_ ? 'ON' : 'OFF')
+
+    this.button_.setAttribute('aria-pressed', String(this.autoplayEnabled_))
+    this.button_.ariaLabel = this.autoplayEnabled_ ? i18n.global.t('Video.Player.Autoplay is on') : i18n.global.t('Video.Player.Autoplay is off')
+  }
+
+  /** @override */
+  checkAvailability() {
+    if (this.isSubMenuOpened) {
+      this.button_.classList.add('shaka-hidden')
+    } else {
+      this.button_.classList.remove('shaka-hidden')
+    }
+  }
+}
