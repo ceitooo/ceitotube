@@ -299,8 +299,8 @@ importers:
         specifier: ^3.54.1-build1
         version: 3.54.1-build1
       '@vot.js/core':
-        specifier: ^3.2.5
-        version: 3.2.5(typescript@7.0.2)
+        specifier: ^3.3.1
+        version: 3.3.1(typescript@7.0.2)
       autolinker:
         specifier: ^4.1.5
         version: 4.1.5
@@ -1805,14 +1805,14 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@vot.js/core@3.2.5':
-    resolution: {integrity: sha512-ztODRip8BBYSFjJbGFrHNxe6OodPvG/AdycrkvvBNlZ9WntYxqq2yYnX4dzgPt3R6UgdP0smljbFFfa9lXbkTw==}
+  '@vot.js/core@3.3.1':
+    resolution: {integrity: sha512-OXpbdbxUgNPtu8QsjJMs0MPHzLDZfdZ6CeydxisNxueehabUGmysFk0U49ji1WMMKbnt4ney3QQ1UVNXZmcnvw==}
     engines: {node: '>=18'}
     peerDependencies:
       typescript: ^6.0.0
 
-  '@vot.js/shared@3.2.5':
-    resolution: {integrity: sha512-zV3b5ZRBq93aCcKSOEQO6VLx3z8RNdy2WVYNDCvLjwZzjLdHdXlmUgytb/+KAQztmM8jJiqFERmPk5/ufYHZ0Q==}
+  '@vot.js/shared@3.3.1':
+    resolution: {integrity: sha512-quh6H90yrlK698xKeiL5GX2ux/kKCM2Pi+jSIi4ri0wQ4ADB5J6X3w2ryAB5GdSVatdu7v4oLxt6r6e5LQf/UQ==}
     engines: {node: '>=18'}
     peerDependencies:
       typescript: ^6.0.0
@@ -5995,12 +5995,12 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@vot.js/core@3.2.5(typescript@7.0.2)':
+  '@vot.js/core@3.3.1(typescript@7.0.2)':
     dependencies:
-      '@vot.js/shared': 3.2.5(typescript@7.0.2)
+      '@vot.js/shared': 3.3.1(typescript@7.0.2)
       typescript: 7.0.2
 
-  '@vot.js/shared@3.2.5(typescript@7.0.2)':
+  '@vot.js/shared@3.3.1(typescript@7.0.2)':
     dependencies:
       '@bufbuild/protobuf': 2.17.0
       typescript: 7.0.2
